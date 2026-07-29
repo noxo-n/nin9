@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Redirect and Close</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 20vh;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Auto Link Opener</h2>
+        <p>Click below if the window doesn't open automatically (due to popup blockers).</p>
+        <button onclick="openAndCloseLink()">Open Link</button>
+    </div>
+
+    <script>
+        // Put your target link here
+        const targetUrl = "https://onbit.pro/nxo";
+
+        function openAndCloseLink() {
+            // Open the link in a new window/tab
+            let openedWindow = window.open(targetUrl, '_blank');
+
+            // Wait for 5 seconds (5000 milliseconds), then try to close the window
+            setTimeout(() => {
+                if (openedWindow) {
+                    openedWindow.close();
+                }
+            }, 5000);
+        }
+
+        // Automatically trigger when the page loads
+        window.onload = function() {
+            // Note: Browsers may block automatic popups if not triggered by a user click.
+            // If blocked, use the button above.
+            openAndCloseLink();
+        };
+    </script>
+
+</body>
+</html>
